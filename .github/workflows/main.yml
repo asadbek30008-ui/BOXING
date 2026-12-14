@@ -30,8 +30,9 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/
+          sed -i 's/cordova-plugin-yandex-mobileads/cordova-plugin-yandex-ads/g' config.xml
           cordova platform add android
-          cordova plugin add cordova-plugin-yandex-mobileads
+          cordova plugin add cordova-plugin-yandex-ads
 
       - name: Build APK
         run: cordova build android
